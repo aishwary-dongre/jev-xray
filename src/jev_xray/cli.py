@@ -648,9 +648,16 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    import jev_xray
+
     parser = argparse.ArgumentParser(
         prog="jev-xray",
         description="Decision forensics for System One models.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"jev-xray {jev_xray.__version__}",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
