@@ -7,6 +7,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `jev-xray --version`, which the contributing guide already told people to run.
+- `SECURITY.md`: private reporting route and the scope of what this tool does and does not protect.
+
+### Fixed
+
+- A `.env` that is not valid UTF-8 is now ignored instead of crashing the CLI.
+
 ### Fixed
 
 - **A `.env` that is not valid UTF-8 no longer crashes every command.** The CLI
