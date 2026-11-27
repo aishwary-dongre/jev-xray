@@ -1,0 +1,23 @@
+{
+  "_comment": "Mock incident log for line-level attribution. One line carries the real signal and the rest is routine noise. Run: jev-xray explain examples/mock_log_triage.json -q page_oncall --segmenter line --provider langsmith",
+  "state": "INFO  api-gateway  request id=7f3a status=200 latency=41ms\nINFO  api-gateway  request id=7f3b status=200 latency=38ms\nWARN  payments-db  connection pool at 91% capacity\nINFO  api-gateway  request id=7f3c status=200 latency=44ms\nERROR payments-db  write failed: replication lag 48s, primary not acknowledging commits\nINFO  api-gateway  request id=7f3d status=200 latency=40ms\nINFO  scheduler    nightly report job started",
+  "questions": {
+    "page_oncall": {
+      "type": "noul",
+      "instructions": "An on-call engineer should be paged for this log excerpt.",
+      "criteria": {
+        "true": "The excerpt shows a failure that is affecting writes or customers now",
+        "false": "The excerpt shows only routine or self-healing activity"
+      }
+    },
+    "severity": {
+      "type": "score",
+      "instructions": "How severe is the problem shown in this excerpt?",
+      "criteria": [
+        "No problem: routine activity",
+        "Degraded: needs attention soon",
+        "Outage risk: data loss or customer impact is possible"
+      ]
+    }
+  }
+}
