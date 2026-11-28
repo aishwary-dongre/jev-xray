@@ -136,6 +136,23 @@ jev-xray explain examples/ticket.json -q refund_requested \
                  --provider langsmith --html report.html
 ```
 
+## Example inputs
+
+Every file in `examples/` is a ready-to-run input with its command in the
+`_comment` field, and `tests/test_examples.py` checks each one still loads and
+names questions that exist.
+
+| File | What it exercises |
+|---|---|
+| `ticket.json` | an ambiguous refund ticket; the question that cannot discriminate |
+| `transcript.json` | a multi-turn conversation for `--method drill` |
+| `mock_multiturn.json` | a longer conversation with the decisive line inside one turn |
+| `tool_call.json` | an agent guardrail with a user-supplied field, for `--untrusted` |
+| `mock_rag_injection.json` | a poisoned retrieved document steering a refund approval |
+| `mock_option_order.json` | a Choice question, for the option-order stability probe |
+| `mock_log_triage.json` | an incident log, for `--segmenter line` |
+| `corpus.json` | eight states for `jev-xray diff` across two model versions |
+
 ## Access
 
 `jev-xray` speaks `POST /v1/systemone` and nothing else, so anything fronting that
