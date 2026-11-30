@@ -14,10 +14,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- A `.env` that is not valid UTF-8 is now ignored instead of crashing the CLI.
-
-### Fixed
-
 - **A `.env` that is not valid UTF-8 no longer crashes every command.** The CLI
   reads `.env` before it parses its arguments, and a file saved as Latin-1 (or
   with any stray non-UTF-8 byte) raised an uncaught `UnicodeDecodeError`, so
