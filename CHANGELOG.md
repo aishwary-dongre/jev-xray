@@ -11,6 +11,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `jev-xray --version`, which the contributing guide already told people to run.
 - `SECURITY.md`: private reporting route and the scope of what this tool does and does not protect.
+- `examples/mock_log_triage.json`: an incident log for `--segmenter line`, where one
+  ERROR line among routine noise carries the signal. CI runs it through the CLI
+  with the other mock fixtures and checks it splits into its seven lines.
 
 ### Fixed
 
