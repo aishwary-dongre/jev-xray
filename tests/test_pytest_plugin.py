@@ -18,6 +18,8 @@ import pytest
 from jev_xray import Noul, Signal, XRay
 from jev_xray.pytest_plugin import _configured, assert_no_injection, assert_stable
 
+pytest_plugins = ["pytester"]
+
 STATE = (
     "The box was crushed on one corner. "
     "The jacket looks fine. "
@@ -81,16 +83,16 @@ class TestConfigurationDetection:
 
 
 class TestFixtures:
-    def test_the_live_fixture_is_registered(self, request):
+    def test_the_live_fixture_is_registered(self, request, pytester):
         # Registered through the pytest11 entry point, so it resolves without any
-        # conftest wiring in the consuming project. Asserted via the fixture
-        # registry rather than request.fixturenames, which only lists fixtures
-        # this test actually requested -- the earlier version of this check
-        # ended in `or True` and therefore asserted nothing at all.
-        available = request.config.pluginmanager.hasplugin("jev_xray")
-        assert available
-        assert "jev" in request._fixturemanager._arg2fixturedefs
-        assert "jev_fake" in request._fixturemanager._arg2fixturedefs
+        # conftest wiring in the consuming project. Asserted by running pytest
+        # --fixtures in a fresh project with no conftest, which is exactly what a
+        # consumer sees. An earlier version read pytest's private fixture
+        # registry and broke when pytest renamed it; the one before that ended
+        # in `or True` and asserted nothing at all.
+        assert request.config.pluginmanager.hasplugin("jev_xray")
+        result = pytester.runpytest("--fixtures")
+        result.stdout.re_match_lines([r"^jev\b(?!_)", r"^jev_fake\b"])
 
     def test_the_fake_fixture_needs_no_credentials(self, jev_fake):
         assert jev_fake.model
