@@ -158,7 +158,8 @@ jobs:
       - name: The mock fixtures run through the CLI
         # These say nothing meaningful without a live provider, so this proves
         # the plumbing only: each fixture loads, its documented command parses,
-        # and the field segmenter splits the incident into its five fields. The
+        # the field segmenter splits the incident into its five fields, and the
+        # line segmenter splits the incident log into its seven lines. The
         # stability exit code is not usable here (the signal-free fake makes the
         # question unusable, and a bad fixture also exits 1), so that step
         # checks for a probe in the output instead.
@@ -181,6 +182,15 @@ jobs:
             --fake --segmenter sentence || true)
           grep -q "prior saturation" <<< "$out"
           echo "ok: the option-order fixture reaches the stability probes"
+          jev-xray explain examples/mock_log_triage.json -q page_oncall \
+            --fake --segmenter line --method loo --json > log.json
+          python - <<'PY'
+          import json
+          segments = json.load(open("log.json"))["segments"]
+          assert len(segments) == 7, [s["text"] for s in segments]
+          assert segments[4]["text"].startswith("ERROR payments-db"), segments[4]["text"]
+          print("ok: the incident log splits into seven lines, the error on line 4")
+          PY
 
       - name: Version diff runs over a corpus
         # The fake answers the same regardless of the model name, so this
